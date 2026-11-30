@@ -203,12 +203,13 @@ function schedule-dead-letter {
 
 function schedule-generate-gallery {
   local name=generate-gallery
-  download-dotfile scripts/"$name"
+  local path=scripts/$name
+  download-dotfile "$path"
 
   sudo tee /etc/cron.d/"$name" > /dev/null << EOF
 PATH=/usr/bin:/bin:$HOME/.local/bin
-9 0 */5 * * $USER $name $config/gallery/config ~/www/gallery
-9 0 */5 * * $USER $name $config/*-gallery/config ~/www/*-gallery
+9 0 */5 * * $USER ~/$path $config/gallery/config ~/www/gallery
+9 0 */5 * * $USER ~/$path $config/*-gallery/config ~/www/*-gallery
 EOF
 }
 
