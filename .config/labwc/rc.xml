@@ -16,6 +16,18 @@
   <keyboard>
     <layoutScope>window</layoutScope>
 
+    <keybind key="A-C-a">
+      <action name="ForEach">
+        <query identifier="deltachat-desktop" />
+        <then>
+          <action name="Raise" />
+          <action name="Focus" />
+        </then>
+        <none>
+          <action name="Execute" command="deltachat-desktop" />
+        </none>
+      </action>
+    </keybind>
     <keybind key="A-C-m">
       <action name="Maximize" />
     </keybind>
@@ -70,6 +82,10 @@
     <keybind key="A-S-W-l">
       <action name="Execute" command="sh -c 'swaylock -fu; systemctl suspend'" />
     </keybind>
+    <keybind key="W-c">
+      <action name="WarpCursor" to="output" x="center" y="center" />
+      <action name="HideCursor" />
+    </keybind>
     <keybind key="W-m">
       <action name="MoveToOutput" direction="right" wrap="yes" />
     </keybind>
@@ -100,11 +116,9 @@
     </context>
   </mouse>
 
-  <libinput>
-    <device category="default">
-      <naturalScroll>yes</naturalScroll>
-      <clickMethod>clickfinger</clickMethod>
-      <scrollFactor>0.375</scrollFactor>
-    </device>
-  </libinput>
+  <windowRules>
+    <windowRule identifier="*" type="normal">
+      <action name="Maximize" />
+    </windowRule>
+  </windowRules>
 </labwc_config>

@@ -26,6 +26,6 @@
     ]
   },
   "syntaxHighlightingDisabled": true,
-  "theme": "dark-ansi",
-  "tui": "fullscreen"
+  "tui": "fullscreen",
+  "theme": "light-ansi"
 }

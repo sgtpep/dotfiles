@@ -1,3 +1,5 @@
 swayidle timeout 180 'if acpi -a | grep -q off-line; then systemctl suspend; else wlopm --off \*; fi' resume 'wlopm --on \*' &
 
 wl-paste -t text -w clipman store --histpath="$XDG_RUNTIME_DIR"/clipman.json --max-items=1 &
+
+wtype -M win c -m win &

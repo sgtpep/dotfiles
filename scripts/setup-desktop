@@ -93,6 +93,7 @@ function install-packages {
     which
     wl-clipboard
     wlopm
+    wtype
     zip
   )
   rpm -q "${names[@]}" > /dev/null || sudo dnf -y install "${names[@]}"
@@ -113,6 +114,7 @@ function install-external-packages {
   local version=$(distribution-version)
 
   local -A names=(
+    [deltachat-desktop]=https://download.delta.chat/desktop/v2.69.1/deltachat-desktop-2.69.1.x86_64.rpm
     [epson-inkjet-printer-escpr2]=https://download-center.epson.com/f/module/4224a4a4-d0eb-449c-a7af-6770e827f526/epson-inkjet-printer-escpr2-1.2.44-1.x86_64.rpm
     [google-chrome-stable]=https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
   )
@@ -338,6 +340,7 @@ function clone-repositories {
 
 function configure-gsettings {
   gsettings set org.gnome.desktop.interface enable-animations false
+  gsettings set org.gnome.desktop.interface text-scaling-factor 1.2
   gsettings set org.gtk.Settings.FileChooser sort-column modified
   gsettings set org.gtk.Settings.FileChooser sort-order descending
 }
