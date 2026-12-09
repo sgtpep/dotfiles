@@ -1,4 +1,4 @@
-swayidle timeout 180 'if acpi -a | grep -q off-line; then systemctl suspend; else wlopm --off \*; fi' resume 'wlopm --on \*' &
+swayidle timeout 180 'ddcutil --noverify setvcp D6 04; wlopm --off \*' resume 'wlopm --on \*; ddcutil --noverify setvcp D6 01' &
 
 wl-paste -t text -w clipman store --histpath="$XDG_RUNTIME_DIR"/clipman.json --max-items=1 &
 

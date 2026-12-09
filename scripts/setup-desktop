@@ -34,6 +34,7 @@ function install-packages {
     clipman
     cups
     curl
+    ddcutil
     default-fonts-core-emoji
     dejavu-sans-mono-fonts
     dmenu
@@ -198,6 +199,17 @@ EOF
   md5sum -c --status <<< "$checksum" || sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 }
 
+function configure-monitor {
+  local path=/etc/udev/rules.d/99-ddcutil.rules
+  [[ ! -f $path ]] || return 0
+
+  local group=i2c
+  sudo groupadd -f "$group"
+  sudo usermod -a -G "$group" "$USER"
+
+  sudo tee "$path" > /dev/null <<< "SUBSYSTEM==\"$group-dev\", KERNEL==\"$group-[0-9]*\", GROUP=\"$group\", MODE=\"0660\""
+}
+
 function configure-power-key {
   sudo tee /etc/systemd/logind.conf > /dev/null << \EOF
 [Login]
@@ -252,6 +264,7 @@ function configure-system {
   add-printer
   block-bluetooth
   configure-grub
+  configure-monitor
   configure-power-key
   enable-autologin
   enable-dnf-automatic
