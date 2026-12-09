@@ -59,7 +59,6 @@ function install-packages {
     liberation-fonts-all
     libnotify
     man-db
-    mesa-va-drivers-freeworld
     mpv
     mutt
     ncdu
@@ -94,7 +93,6 @@ function install-packages {
     which
     wl-clipboard
     wlopm
-    wlr-randr
     zip
   )
   rpm -q "${names[@]}" > /dev/null || sudo dnf -y install "${names[@]}"
@@ -107,11 +105,14 @@ function remove-packages {
   ! rpm -q "${names[@]}" > /dev/null || sudo dnf -y remove "${names[@]}"
 }
 
+function install-claude {
+  [[ -x ~/.local/bin/claude ]] || curl -fsSL https://claude.ai/install.sh | bash
+}
+
 function install-external-packages {
   local version=$(distribution-version)
 
   local -A names=(
-    [Sunshine]=https://github.com/LizardByte/Sunshine/releases/download/v2026.914.233613/Sunshine-2026.914.233613-1.fc"$version".x86_64.rpm
     [epson-inkjet-printer-escpr2]=https://download-center.epson.com/f/module/4224a4a4-d0eb-449c-a7af-6770e827f526/epson-inkjet-printer-escpr2-1.2.44-1.x86_64.rpm
     [google-chrome-stable]=https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
   )
@@ -145,6 +146,7 @@ function install-dependencies {
   install-packages
   remove-packages
 
+  install-claude
   install-external-packages
   install-pip-packages
 }
@@ -156,7 +158,7 @@ function enable-systemd-unit {
   [[ $name != *.timer ]] || directory=timers.target.wants
 
   local path=/etc/systemd/system/$directory/$name
-  [[ $name != *.timer ]] || path=$path.service
+  [[ $name == *.timer ]] || path+=.service
 
   [[ -h $path ]] || sudo systemctl enable "$name"
 }
@@ -166,7 +168,7 @@ function add-printer {
   ! lpstat -p "$name" &>/dev/null || return 0
 
   local service=cups
-  enable-systemd-unit "$service".service
+  enable-systemd-unit "$service"
   sudo systemctl start "$service"
 
   local uri=ipps://"${name//_/%20}"._ipps._tcp.local/
@@ -185,8 +187,9 @@ function configure-grub {
   local path=/etc/default/grub
   local checksum=$(md5sum "$path")
 
-  sudo sed -i -f - "$path" << \EOF
-s/^\(GRUB_CMDLINE_LINUX_DEFAULT\)=.*/\1="nvme_core.default_ps_max_latency_us=0 pcie_aspm=off pcie_port_pm=off quiet"/
+  local uuid=$(sudo blkid -t TYPE=crypto_LUKS -s UUID -o value)
+  sudo sed -i -f - "$path" << EOF
+s/^\(GRUB_CMDLINE_LINUX\)=.*/\1="nvme_core.default_ps_max_latency_us=0 pcie_aspm=off pcie_port_pm=off plymouth.enable=0 quiet rd.luks.crypttab=no rd.luks.options=password-echo=no rd.luks.uuid=luks-$uuid"/
 s/^\(GRUB_TIMEOUT=\).*/\11/
 EOF
 
@@ -224,14 +227,14 @@ EOF
   enable-systemd-unit dnf5-automatic.timer
 }
 
-function enable-seatd {
-  enable-systemd-unit seatd.service
-
-  sudo usermod -a -G seat "$USER"
+function enable-ntp {
+  sudo timedatectl set-ntp true
 }
 
-function enable-sunshine {
-  sudo tee /etc/modules-load.d/vkms.conf <<< vkms
+function enable-seatd {
+  enable-systemd-unit seatd
+
+  sudo usermod -a -G seat "$USER"
 }
 
 function set-hostname {
@@ -250,8 +253,8 @@ function configure-system {
   configure-power-key
   enable-autologin
   enable-dnf-automatic
+  enable-ntp
   enable-seatd
-  enable-sunshine
   set-hostname
 }
 
@@ -288,7 +291,7 @@ function clone-dotfiles {
   local directory=${path%/*}
   local command=(git -C "$directory")
 
-  rm -fr ~/{.bash_profile,.bashrc}
+  rm -f ~/{.bash_profile,.bashrc}
 
   "${command[@]}" init
   "${command[@]}" remote add origin https://github.com/sgtpep/dotfiles.git
@@ -383,10 +386,10 @@ function setup-home {
 }
 
 function confirm-reboot {
-  [[ $TERM == linux && $XDG_VTNR == 1 ]] || return 0
+  [[ $TERM == kmscon && $XDG_VTNR == 1 ]] || return 0
 
   read -p 'Reboot? [Y/n] '
-  [[ ! $REPLY =~ ^[Yy]*$ ]] || sudo reboot
+  [[ ! $REPLY =~ ^[Yy]*$ ]] || systemctl reboot
 }
 
 function main {

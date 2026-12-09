@@ -107,11 +107,4 @@
       <scrollFactor>0.375</scrollFactor>
     </device>
   </libinput>
-
-  <windowRules>
-    <windowRule identifier="*moonlight*" matchOnce="false">
-      <action name="SetFullscreen" />
-      <action name="ToggleKeybinds" />
-    </windowRule>
-  </windowRules>
 </labwc_config>

@@ -15,4 +15,4 @@ unset path
 
 . ~/.bashrc
 
-[[ $TERM != linux || $XDG_VTNR != 1 ]] || WLR_DRM_DEVICES=/dev/dri/card1 WLR_RENDER_DRM_DEVICE=/dev/dri/renderD128 exec labwc &> "$XDG_RUNTIME_DIR"/labwc.log
+[[ $TERM != linux || $XDG_VTNR != 1 ]] || exec labwc &> "$XDG_RUNTIME_DIR"/labwc.log
