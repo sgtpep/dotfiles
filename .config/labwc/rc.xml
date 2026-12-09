@@ -106,6 +106,12 @@
     </keybind>
   </keyboard>
 
+  <libinput>
+    <device category="default">
+      <naturalScroll>yes</naturalScroll>
+    </device>
+  </libinput>
+
   <mouse>
     <default />
 
