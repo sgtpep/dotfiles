@@ -1,4 +1,6 @@
-swayidle timeout 180 'ddcutil --noverify setvcp D6 04; wlopm --off \*' resume 'wlopm --on \*; ddcutil --noverify setvcp D6 01' &
+display_off='ddcutil --noverify setvcp D6 04; wlopm --off \*'
+display_on='wlopm --on \*; ddcutil --noverify setvcp D6 01'
+swayidle timeout 180 "$display_off" resume "$display_on" before-sleep "$display_off" after-resume "$display_on" &
 
 wl-paste -t text -w clipman store --histpath="$XDG_RUNTIME_DIR"/clipman.json --max-items=1 &
 
