@@ -18,6 +18,8 @@ fileviewer <application/zip> unzip -l -- %f
 filextype <*> gio open %f %i &
 
 nnoremap <silent> E :edit<CR>
+nnoremap <silent> dd :!gio trash %f:p %S<CR>
+vnoremap <silent> d :!gio trash %f:p %S<CR>
 nnoremap <silent> gd :cd ~/Downloads<CR>
 nnoremap <silent> gh :cd ~<CR>
 nnoremap <silent> gm :cd /run/media/$USER<CR>

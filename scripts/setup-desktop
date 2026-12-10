@@ -86,6 +86,7 @@ function install-packages {
     swaylock
     tar
     tmux
+    trash-cli
     unzip
     util-linux
     vifm
@@ -372,6 +373,28 @@ function download-dictionaries {
   ssh personal cat archive/dictionaries.tar.gz | tar -xz -C "$path"
 }
 
+function enable-trash-cleanup {
+  local name=trash-cleanup
+  local path=~/.config/systemd/user/$name
+
+  mkdir -p "${path%/*}"
+  cat > "$path".service << \EOF
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/trash-empty 30
+EOF
+  cat > "$path".timer << \EOF
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+
+  systemctl --user enable "$name".timer
+}
+
 function harden-bash-history {
   local path=~/.bash_history
   touch "$path"
@@ -397,6 +420,7 @@ function setup-home {
   configure-gsettings
   copy-netrc
   download-dictionaries
+  enable-trash-cleanup
   harden-bash-history
   import-gpg-key
 }
