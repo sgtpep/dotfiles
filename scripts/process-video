@@ -28,7 +28,7 @@ function main {
   local paths=("${@-.}")
 
   . rename-window
-  . process-photo
+  . ~/scripts/process-photo
 
   local path
   for path in "${paths[@]}"; do
