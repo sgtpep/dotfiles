@@ -98,12 +98,6 @@
     <keybind key="XF86_AudioRaiseVolume">
       <action name="Execute" command="sh -c 'pactl set-sink-mute @DEFAULT_SINK@ no; pactl set-sink-volume @DEFAULT_SINK@ +10%; pactl set-source-mute @DEFAULT_SOURCE@ no'" />
     </keybind>
-    <keybind key="XF86_MonBrightnessUp">
-      <action name="Execute" command="brightnessctl -e set 5%+" />
-    </keybind>
-    <keybind key="XF86_MonBrightnessDown">
-      <action name="Execute" command="brightnessctl -e set 5%-" />
-    </keybind>
   </keyboard>
 
   <libinput>

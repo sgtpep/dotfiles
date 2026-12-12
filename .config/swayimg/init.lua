@@ -66,5 +66,6 @@ end)
 swayimg.viewer.on_key("y", function() copy("viewer") end)
 
 for _, mode in ipairs({ "viewer", "slideshow", "gallery" }) do
+  swayimg[mode].on_key("i", function() swayimg.text.visible = not swayimg.text.visible end)
   swayimg[mode].on_key("q", function() swayimg.exit() end)
 end

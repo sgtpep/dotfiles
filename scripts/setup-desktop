@@ -22,12 +22,8 @@ function enable-rpm-fusion {
 function install-packages {
   local names=(
     ImageMagick
-    acpi
-    alsa-{sof-firmware,ucm,utils}
     android-tools
-    bash
-    bash-completion
-    brightnessctl
+    bash{,-completion}
     bzip2
     calc
     chromium
@@ -45,15 +41,15 @@ function install-packages {
     file
     findutils
     foot
+    fuse
+    gcc
     gimp
     git
     glib2
     gnome-disk-utility
     gnupg2
     grep
-    gvfs
-    gvfs-fuse
-    gvfs-mtp
+    gvfs{,-{fuse,mtp}}
     gzip
     htop
     labwc
@@ -63,16 +59,13 @@ function install-packages {
     mpv
     mutt
     ncdu
-    nodejs
-    nodejs-npm
+    nodejs{,-npm}
     openssh
-    pass
-    pass-otp
+    pass{,-otp}
     perl-Image-ExifTool
     pulseaudio-utils
-    python3
-    python3-pip python3-devel gcc
-    rclone fuse
+    python3{,-{devel,pip}}
+    rclone
     ripgrep
     rlwrap
     rsync
